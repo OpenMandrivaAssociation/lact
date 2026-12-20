@@ -12,7 +12,7 @@
 Name:           lact
 Summary:        Linux GPU Configuration And Monitoring Tool
 Version:        0.10.1
-Release:        1
+Release:        2
 Group:          Utility
 License:        MIT
 URL:            https://github.com/ilya-zlobintsev/LACT
