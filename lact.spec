@@ -20,6 +20,9 @@ Source0:        https://github.com/ilya-zlobintsev/LACT/archive/v%{version}/%{on
 Source1:        vendor.tar.xz
 # generate vendor by running inside source tree "cargo vendor" command.
 
+# Switch from libdisplay-info-rs to fork that supporting 0.4.0
+Patch0:		https://gitlab.archlinux.org/archlinux/packaging/packages/lact/-/blob/c72e7daf4847084afed79a287b5727645a0fd175/switch_to_libdisplay-info-rs_0.4.0_fork.patch
+
 BuildRequires: appstream-util
 BuildRequires: cargo
 BuildRequires: desktop-file-utils
@@ -73,6 +76,11 @@ in headless scenarios.
 
 cat >>.cargo/config <<EOF
 [source.crates-io]
+replace-with = "vendored-sources"
+
+[source."git+https://github.com/PolyMeilex/libdisplay-info-rs?branch=libdisplay-0.4"]
+git = "https://github.com/PolyMeilex/libdisplay-info-rs"
+branch = "libdisplay-0.4"
 replace-with = "vendored-sources"
 
 [source."git+https://github.com/ilya-zlobintsev/zbus_polkit?branch=fix-uid-type"]
