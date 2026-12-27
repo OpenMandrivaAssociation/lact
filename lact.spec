@@ -11,8 +11,8 @@
 
 Name:           lact
 Summary:        Linux GPU Configuration And Monitoring Tool
-Version:        0.10.1
-Release:        2
+Version:        0.10.2
+Release:        1
 Group:          Utility
 License:        MIT
 URL:            https://github.com/ilya-zlobintsev/LACT
@@ -21,7 +21,7 @@ Source1:        vendor.tar.xz
 # generate vendor by running inside source tree "cargo vendor" command.
 
 # Switch from libdisplay-info-rs to fork that supporting 0.4.0
-Patch0:		https://gitlab.archlinux.org/archlinux/packaging/packages/lact/-/blob/c72e7daf4847084afed79a287b5727645a0fd175/switch_to_libdisplay-info-rs_0.4.0_fork.patch
+#Patch0:		https://gitlab.archlinux.org/archlinux/packaging/packages/lact/-/blob/c72e7daf4847084afed79a287b5727645a0fd175/switch_to_libdisplay-info-rs_0.4.0_fork.patch
 
 BuildRequires: appstream-util
 BuildRequires: cargo
@@ -81,16 +81,6 @@ replace-with = "vendored-sources"
 [source."git+https://github.com/PolyMeilex/libdisplay-info-rs?branch=libdisplay-0.4"]
 git = "https://github.com/PolyMeilex/libdisplay-info-rs"
 branch = "libdisplay-0.4"
-replace-with = "vendored-sources"
-
-[source."git+https://github.com/ilya-zlobintsev/zbus_polkit?branch=fix-uid-type"]
-git = "https://github.com/ilya-zlobintsev/zbus_polkit"
-branch = "fix-uid-type"
-replace-with = "vendored-sources"
-
-[source."git+https://github.com/rust-nvml/nvml-wrapper.git?rev=eb47417eede43443f139053479618e96ad32893d"]
-git = "https://github.com/rust-nvml/nvml-wrapper.git"
-rev = "eb47417eede43443f139053479618e96ad32893d"
 replace-with = "vendored-sources"
 
 [source.vendored-sources]
